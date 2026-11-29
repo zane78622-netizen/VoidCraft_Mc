@@ -5,7 +5,7 @@ export type Profile = Database['public']['Tables']['profiles']['Row'];
 export type Message = Database['public']['Tables']['messages']['Row'];
 export const ticketCategories = ['Technical Support', 'Complaints', 'Player Reports', 'Unban Requests', 'General Questions', 'Other Issues'] as const;
 export const permissionKeys = ['staff', 'tickets', 'applications', 'rules', 'punishments', 'announcements', 'settings', 'audit'] as const;
-export const defaultRanks = ['T-Helper', 'Helper', 'Moderator', 'Admin', 'Supervisor', 'Manager', 'Co-Founder', 'Founder'] as const;
+export const defaultRanks = ['T-Helper', 'Helper', 'Moderator', 'Admin', 'Secretar', 'Manager', 'Co-Founder', 'Founder'] as const;
 export function hasPermission(rank: Rank | undefined, overrides: { permission: string; allowed: boolean }[], key: string) {
   if (rank?.system_key === 'founder') return true;
   const override = overrides.find(o => o.permission === key);
