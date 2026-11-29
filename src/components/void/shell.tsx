@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     (path === '/auth' ? 'Cont' :
      path === '/account' ? 'Contul meu' :
      path === '/notifications' ? 'Notificări' :
-     'VOID CRAFT');
+     'VOIDCRAFT');
 
   const unread =
     data?.records.filter(r => r.kind === 'notifications' && r.status === 'Unread').length ?? 0;
@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <LogoMark />
           <div className="brand-text">
             <div className="brand-name">
-              VOID <span className="text-primary">CRAFT</span>
+              VOID<span className="text-primary">CRAFT</span>
             </div>
             <div className="brand-caption">PANOU COMUNITATE</div>
           </div>
@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="sidebar-foot">
           <div className="flex items-center gap-2 mb-3">
             <ShieldCheck size={15} className="text-primary" />
-            <span>Rețeaua VOID CRAFT</span>
+            <span>Rețeaua VOIDCRAFT</span>
           </div>
 
           <span className="online-dot" />
@@ -216,7 +216,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <footer className="page-footer">
             <span>
-              © {new Date().getFullYear()} VOID CRAFT. Toate drepturile rezervate.
+              © {new Date().getFullYear()} VOIDCRAFT. Toate drepturile rezervate.
             </span>
 
             <span className="flex items-center gap-2">
