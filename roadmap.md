@@ -1,0 +1,13 @@
+# VOID CRAFT
+- [ ] Windows local website download, launcher and setup instructions
+- [x] Connected dashboard and navigation with neon-violet visual system
+- [x] Apply uploaded violet-and-black reference without embedding it as an app image
+- [x] Email accounts, Minecraft profiles, recovery, secure rank permissions
+- [ ] Founder activation — automatic provisioning paused for immediate signup; requires separate trusted email ownership verification
+- [x] Staff and rank management, history and audit logs
+- [x] Tickets, conversations, assignments and internal notes
+- [x] Applications, customizable questions and decisions
+- [x] Editable rules, announcements, sanctions and settings
+- [x] Desktop/mobile navigation, public content, registration validation, ten tests and setup instructions
+- [x] Immediate signup without email confirmation — verified with a real test member account
+- [ ] Staff-side ticket, application and Founder workflows — awaiting a separately verified staff account
