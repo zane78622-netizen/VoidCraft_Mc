@@ -55,12 +55,12 @@ export function Dashboard() {
   </div>
 
   <section className="hero-world">
-   <img src={world} alt="Portal VOID CRAFT și insule Minecraft plutitoare" width={1536} height={512} />
+   <img src={world} alt="Portal VOIDCRAFT și insule Minecraft plutitoare" width={1536} height={512} />
    <div className="particles"><i /><i /><i /><i /><i /></div>
    <div className="hero-copy">
     <div className="hero-eyebrow">O SINGURĂ COMUNITATE. POSIBILITĂȚI INFINITE.</div>
     <h2>Lumea ta. Comunitatea ta.</h2>
-    <p>Bine ai venit pe VOID CRAFT! Un loc unde poți socializa, construi lucruri extraordinare și contribui la dezvoltarea comunității noastre.</p>
+    <p>Bine ai venit pe VOIDCRAFT! Un loc unde poți socializa, construi lucruri extraordinare și contribui la dezvoltarea comunității noastre.</p>
     <div className="hero-actions">
      <Button size="sm" asChild>
       <Link to="/tickets"><Plus />Deschide un tichet</Link>
@@ -241,7 +241,7 @@ export function Dashboard() {
     ) : (
      <div className="empty-state min-h-28">
       <UsersRound />
-      <p>{user ? 'Niciun membru Staff online momentan' : 'Descoperă echipa VOID CRAFT'}</p>
+      <p>{user ? 'Niciun membru Staff online momentan' : 'Descoperă echipa VOIDCRAFT'}</p>
      </div>
     )}
    </section>
