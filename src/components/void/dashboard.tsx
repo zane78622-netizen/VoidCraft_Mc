@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import {
   UsersRound,
@@ -37,6 +37,51 @@ import { Avatar, RankBadge, StatusBadge, EmptyState } from './shared';
 export function Dashboard() {
   const { data, user, profile, can, rankFor } = useCommunity();
   const [range, setRange] = useState('7');
+
+  // Statusul serverului Minecraft
+  const [serverOnline, setServerOnline] = useState<boolean | null>(null);
+  const [playersOnline, setPlayersOnline] = useState(0);
+  const [playersMax, setPlayersMax] = useState(0);
+
+  // Verificare automată a serverului
+  useEffect(() => {
+    let mounted = true;
+
+    const checkServer = async () => {
+      try {
+        const response = await fetch(
+          'https://api.mcstatus.io/v2/status/java/voidcraft.top?query=false'
+        );
+
+        if (!response.ok) {
+          throw new Error('Nu s-a putut verifica serverul');
+        }
+
+        const result = await response.json();
+
+        if (!mounted) return;
+
+        setServerOnline(result.online === true);
+        setPlayersOnline(result.players?.online ?? 0);
+        setPlayersMax(result.players?.max ?? 0);
+      } catch {
+        if (!mounted) return;
+
+        setServerOnline(null);
+        setPlayersOnline(0);
+        setPlayersMax(0);
+      }
+    };
+
+    checkServer();
+
+    const interval = setInterval(checkServer, 30000);
+
+    return () => {
+      mounted = false;
+      clearInterval(interval);
+    };
+  }, []);
 
   const records = data?.records ?? [];
 
@@ -153,6 +198,41 @@ export function Dashboard() {
             year: 'numeric'
           })}
         </div>
+      </div>
+
+      {/* STATUS SERVER MINECRAFT */}
+      <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
+        <span
+          className={`inline-flex h-2.5 w-2.5 rounded-full ${
+            serverOnline === true
+              ? 'bg-green-500 animate-pulse'
+              : serverOnline === false
+                ? 'bg-red-500'
+                : 'bg-gray-400'
+          }`}
+        />
+
+        <span className="font-medium">
+          Jucători Conectați
+        </span>
+
+        {serverOnline === true && (
+          <span className="text-green-500 font-semibold">
+            {playersOnline}/{playersMax}
+          </span>
+        )}
+
+        {serverOnline === false && (
+          <span className="text-red-500 font-semibold">
+            Server Offline
+          </span>
+        )}
+
+        {serverOnline === null && (
+          <span className="text-muted-foreground">
+            Se verifică...
+          </span>
+        )}
       </div>
 
       <section className="hero-world">
