@@ -3,7 +3,7 @@ import { defaultRanks,ticketCategories,hasPermission,ticketTransitions,getQuesti
 import type { Rank } from '@/lib/void/model';
 const rank:Rank={id:'r',name:'Helper',color:'green',weight:20,permissions:['tickets'],system_key:'helper'};
 describe('VOID CRAFT access rules',()=>{
- it('contains the eight requested default staff ranks',()=>{expect([...defaultRanks]).toEqual(['T-Helper','Helper','Moderator','Admin','Supervisor','Manager','Co-Founder','Founder']);});
+ it('contains the eight requested default staff ranks',()=>{expect([...defaultRanks]).toEqual(['T-Helper','Helper','Moderator','Admin','Secretar','Manager','Co-Founder','Founder']);});
  it('offers the six requested ticket categories',()=>{expect([...ticketCategories]).toEqual(['Technical Support','Complaints','Player Reports','Unban Requests','General Questions','Other Issues']);});
  it('denies management to ordinary unsigned members',()=>{expect(hasPermission(undefined,[],'staff')).toBe(false);});
  it('enforces rank-scoped permissions',()=>{expect(hasPermission(rank,[],'tickets')).toBe(true);expect(hasPermission(rank,[],'staff')).toBe(false);});
