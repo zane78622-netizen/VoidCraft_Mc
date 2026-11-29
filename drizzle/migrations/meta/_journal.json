@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795898802229,
+      "tag": "0000_void_craft_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795898886257,
+      "tag": "0001_verified_founder_provisioning",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795899283563,
+      "tag": "0002_restrict_function_execution",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795899349187,
+      "tag": "0003_record_validation_and_ordering",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795899503365,
+      "tag": "0004_scope_staff_role_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795899662795,
+      "tag": "0005_pause_automatic_founder_provisioning",
+      "breakpoints": true
+    }
+  ]
+}

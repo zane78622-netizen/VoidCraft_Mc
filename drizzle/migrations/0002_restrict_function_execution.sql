@@ -1,0 +1,3 @@
+REVOKE EXECUTE ON FUNCTION public.is_founder(uuid),public.can_manage(uuid,text),public.manage_record(jsonb),public.send_message(uuid,text,boolean),public.manage_staff(jsonb),public.manage_rank(jsonb),public.read_notification(uuid) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.create_minecraft_profile(),public.provision_verified_founder() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.create_minecraft_profile(),public.provision_verified_founder() TO service_role;
